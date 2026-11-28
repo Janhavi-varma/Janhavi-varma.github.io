@@ -1,36 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Janhavi Varma | Frontend Learner</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box;}
 
-/* =========================
-   RESET
-========================= */
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth;}
 
 body{
   font-family:'Poppins',sans-serif;
@@ -40,56 +23,35 @@ body{
   transition:0.4s ease;
 }
 
-a{
-  text-decoration:none;
-}
-
-
-/* =========================
-   BACKGROUND
-========================= */
+a{text-decoration:none;}
 
 body::before{
   content:"";
   position:fixed;
-  width:500px;
-  height:500px;
+  width:500px;height:500px;
   background:#4b1ea7;
   border-radius:50%;
   filter:blur(120px);
-  top:-150px;
-  left:-150px;
-  opacity:0.5;
-  z-index:-1;
+  top:-150px;left:-150px;
+  opacity:0.5;z-index:-1;
 }
 
 body::after{
   content:"";
   position:fixed;
-  width:500px;
-  height:500px;
+  width:500px;height:500px;
   background:#123c8d;
   border-radius:50%;
   filter:blur(120px);
-  bottom:-150px;
-  right:-150px;
-  opacity:0.5;
-  z-index:-1;
+  bottom:-150px;right:-150px;
+  opacity:0.5;z-index:-1;
 }
 
-
-/* =========================
-   NAVBAR
-========================= */
-
+/* NAVBAR */
 .navbar{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
+  position:fixed;top:0;left:0;width:100%;
   padding:18px 7%;
-  display:flex;
-  justify-content:space-between;
+  display:flex;justify-content:space-between;
   align-items:center;
   background:rgba(7,21,47,0.75);
   backdrop-filter:blur(15px);
@@ -97,206 +59,115 @@ body::after{
   z-index:1000;
 }
 
-.logo{
-  font-size:26px;
-  font-weight:700;
-}
+.logo{font-size:26px;font-weight:700;}
 
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
+.nav-links{display:flex;align-items:center;gap:22px;}
 
 .nav-links a{
-  color:white;
-  font-size:15px;
-  font-weight:500;
+  color:white;font-size:15px;font-weight:500;
   transition:0.3s;
 }
 
-.nav-links a:hover{
-  color:#ffd166;
-}
+.nav-links a:hover{color:#ffd166;}
 
 #theme-toggle{
-  width:42px;
-  height:42px;
-  border:none;
-  border-radius:50%;
-  cursor:pointer;
-  font-size:18px;
-  background:white;
-  transition:0.3s;
+  width:42px;height:42px;border:none;
+  border-radius:50%;cursor:pointer;font-size:18px;
+  background:white;transition:0.3s;
 }
 
-#theme-toggle:hover{
-  transform:rotate(15deg) scale(1.1);
-}
+#theme-toggle:hover{transform:rotate(15deg) scale(1.1);}
 
-
-/* =========================
-   HERO
-========================= */
-
+/* HERO */
 .hero{
-  min-height:100vh;
-  padding:140px 7% 80px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:70px;
+  min-height:100vh;padding:140px 7% 80px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:70px;
 }
 
-.hero-left{
-  flex:1;
-  animation:slideLeft 1s ease;
-}
+.hero-left{flex:1;animation:slideLeft 1s ease;}
 
 .hero-right{
-  flex:1;
-  display:flex;
-  justify-content:center;
+  flex:1;display:flex;justify-content:center;
   animation:slideRight 1s ease;
 }
 
 .badge{
-  display:inline-block;
-  padding:9px 18px;
+  display:inline-block;padding:9px 18px;
   border:1px solid rgba(255,255,255,0.2);
   background:rgba(255,255,255,0.08);
-  border-radius:30px;
-  margin-bottom:22px;
+  border-radius:30px;margin-bottom:22px;
   font-size:14px;
 }
 
-.hero h1{
-  font-size:68px;
-  line-height:1.1;
-  margin-bottom:20px;
-}
-
-.hero h1 span{
-  color:#ffd166;
-}
+.hero h1{font-size:68px;line-height:1.1;margin-bottom:20px;}
+.hero h1 span{color:#ffd166;}
 
 #typing-text{
-  min-height:42px;
-  display:inline-block;
-  font-size:27px;
-  font-weight:600;
+  min-height:42px;display:inline-block;
+  font-size:27px;font-weight:600;
   border-right:3px solid white;
-  padding-right:7px;
-  margin-bottom:25px;
+  padding-right:7px;margin-bottom:25px;
 }
 
 .hero-description{
-  max-width:650px;
-  color:#d7dbea;
-  line-height:1.9;
-  font-size:17px;
-  margin-bottom:30px;
+  max-width:650px;color:#d7dbea;
+  line-height:1.9;font-size:17px;margin-bottom:30px;
 }
 
 .hero-buttons{
-  display:flex;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:30px;
+  display:flex;gap:15px;flex-wrap:wrap;margin-bottom:30px;
 }
 
 .btn{
-  display:inline-block;
-  padding:13px 25px;
-  border-radius:30px;
-  font-weight:600;
-  transition:0.3s;
+  display:inline-block;padding:13px 25px;
+  border-radius:30px;font-weight:600;transition:0.3s;
 }
 
-.primary-btn{
-  background:white;
-  color:#111;
-}
-
-.secondary-btn{
-  border:1px solid rgba(255,255,255,0.3);
-  color:white;
-}
+.primary-btn{background:white;color:#111;}
+.secondary-btn{border:1px solid rgba(255,255,255,0.3);color:white;}
 
 .btn:hover{
   transform:translateY(-4px);
   box-shadow:0 12px 25px rgba(0,0,0,0.25);
 }
 
-.social-icons{
-  display:flex;
-  gap:14px;
-}
+.social-icons{display:flex;gap:14px;}
 
 .social-icons a{
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  width:45px;height:45px;border-radius:50%;
+  display:flex;justify-content:center;align-items:center;
   background:rgba(255,255,255,0.08);
-  color:white;
-  font-size:20px;
-  transition:0.3s;
+  color:white;font-size:20px;transition:0.3s;
 }
 
 .social-icons a:hover{
-  background:white;
-  color:#111;
-  transform:translateY(-4px);
+  background:white;color:#111;transform:translateY(-4px);
 }
 
 .profile-pic{
-  width:360px;
-  height:360px;
-  object-fit:cover;
-  border-radius:50%;
-  border:6px solid rgba(255,255,255,0.9);
+  width:360px;height:360px;object-fit:cover;
+  border-radius:50%;border:6px solid rgba(255,255,255,0.9);
   box-shadow:0 0 60px rgba(120,120,255,0.4);
   animation:float 4s ease-in-out infinite;
 }
 
+/* LEARNING DASHBOARD */
+.learning-dashboard{width:86%;margin:0 auto 80px;}
 
-/* =========================
-   LEARNING DASHBOARD
-========================= */
+.dashboard-title{text-align:center;font-size:42px;margin-bottom:15px;}
 
-.learning-dashboard{
-  width:86%;
-  margin:0 auto 80px;
-}
-
-.dashboard-title{
-  text-align:center;
-  font-size:42px;
-  margin-bottom:15px;
-}
-
-.dashboard-subtitle{
-  text-align:center;
-  color:#bfc6da;
-  margin-bottom:45px;
-}
+.dashboard-subtitle{text-align:center;color:#bfc6da;margin-bottom:45px;}
 
 .learning-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
 }
 
 .learning-card{
-  padding:35px;
-  border-radius:25px;
+  padding:35px;border-radius:25px;
   background:rgba(255,255,255,0.07);
   border:1px solid rgba(255,255,255,0.12);
-  backdrop-filter:blur(12px);
-  transition:0.4s;
+  backdrop-filter:blur(12px);transition:0.4s;
 }
 
 .learning-card:hover{
@@ -305,410 +176,191 @@ body::after{
 }
 
 .learning-icon{
-  width:55px;
-  height:55px;
-  border-radius:15px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  width:55px;height:55px;border-radius:15px;
+  display:flex;justify-content:center;align-items:center;
   background:rgba(255,255,255,0.1);
-  font-size:24px;
-  margin-bottom:20px;
+  font-size:24px;margin-bottom:20px;
 }
 
-.learning-card h3{
-  font-size:23px;
-  margin-bottom:12px;
-}
+.learning-card h3{font-size:23px;margin-bottom:12px;}
+.learning-card p{color:#c8cede;line-height:1.7;}
 
-.learning-card p{
-  color:#c8cede;
-  line-height:1.7;
-}
+/* PROGRESS */
+.progress-section{width:86%;margin:auto;padding:70px 0;}
 
-
-/* =========================
-   PROGRESS
-========================= */
-
-.progress-section{
-  width:86%;
-  margin:auto;
-  padding:70px 0;
-}
-
-.progress-title{
-  text-align:center;
-  font-size:42px;
-  margin-bottom:50px;
-}
+.progress-title{text-align:center;font-size:42px;margin-bottom:50px;}
 
 .progress-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
 }
 
 .progress-card{
-  padding:30px;
-  border-radius:25px;
+  padding:30px;border-radius:25px;
   background:rgba(255,255,255,0.07);
   border:1px solid rgba(255,255,255,0.12);
 }
 
-.progress-top{
-  display:flex;
-  justify-content:space-between;
-  margin-bottom:15px;
-}
+.progress-top{display:flex;justify-content:space-between;margin-bottom:15px;}
 
-.progress-top span:last-child{
-  color:#ffd166;
-  font-weight:600;
-}
+.progress-top span:last-child{color:#ffd166;font-weight:600;}
 
 .progress-bar{
-  height:10px;
-  background:rgba(255,255,255,0.1);
-  border-radius:20px;
-  overflow:hidden;
+  height:10px;background:rgba(255,255,255,0.1);
+  border-radius:20px;overflow:hidden;
 }
 
 .progress-fill{
-  height:100%;
-  border-radius:20px;
+  height:100%;border-radius:20px;
   background:linear-gradient(90deg,#ffd166,#8b5cf6);
 }
 
-.html-progress{
-  width:70%;
-}
+.html-progress{width:70%;}
+.css-progress{width:65%;}
+.js-progress{width:35%;}
 
-.css-progress{
-  width:65%;
-}
-
-.js-progress{
-  width:35%;
-}
-
-
-/* =========================
-   INTERACTIVE LEARNING LAB
-========================= */
-
-.learning-lab{
-  width:86%;
-  margin:20px auto 40px;
-  padding:70px 0;
-}
+/* INTERACTIVE LEARNING LAB */
+.learning-lab{width:86%;margin:20px auto 40px;padding:70px 0;}
 
 .lab-subtitle{
-  text-align:center;
-  color:#bfc6da;
-  margin:-30px auto 40px;
-  max-width:700px;
+  text-align:center;color:#bfc6da;
+  margin:-30px auto 40px;max-width:700px;
 }
 
 .lab-box{
-  max-width:1000px;
-  margin:auto;
-  padding:35px;
-  border-radius:30px;
-  background:rgba(255,255,255,0.07);
+  max-width:1000px;margin:auto;padding:35px;
+  border-radius:30px;background:rgba(255,255,255,0.07);
   border:1px solid rgba(255,255,255,0.12);
   backdrop-filter:blur(12px);
 }
 
 .lab-tabs{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:30px;
+  display:flex;justify-content:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:30px;
 }
 
 .lab-tab{
-  border:none;
-  padding:12px 24px;
-  border-radius:25px;
-  cursor:pointer;
-  font-family:inherit;
-  font-weight:600;
-  background:rgba(255,255,255,0.08);
-  color:white;
-  border:1px solid rgba(255,255,255,0.12);
-  transition:0.3s;
+  border:none;padding:12px 24px;border-radius:25px;
+  cursor:pointer;font-family:inherit;font-weight:600;
+  background:rgba(255,255,255,0.08);color:white;
+  border:1px solid rgba(255,255,255,0.12);transition:0.3s;
 }
 
-.lab-tab:hover{
-  transform:translateY(-3px);
-}
-
-.lab-tab.active{
-  background:#ffd166;
-  color:#111;
-}
+.lab-tab:hover{transform:translateY(-3px);}
+.lab-tab.active{background:#ffd166;color:#111;}
 
 .lab-content{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
-  align-items:stretch;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:25px;align-items:stretch;
 }
 
-.lab-info,
-.lab-example{
-  padding:30px;
-  border-radius:22px;
+.lab-info,.lab-example{
+  padding:30px;border-radius:22px;
   background:rgba(0,0,0,0.16);
   border:1px solid rgba(255,255,255,0.08);
 }
 
-.lab-info h3{
-  font-size:25px;
-  margin-bottom:12px;
-}
-
-.lab-info p{
-  color:#c8cede;
-  line-height:1.8;
-}
-
-.lab-example h4{
-  margin-bottom:15px;
-  color:#ffd166;
-}
+.lab-info h3{font-size:25px;margin-bottom:12px;}
+.lab-info p{color:#c8cede;line-height:1.8;}
+.lab-example h4{margin-bottom:15px;color:#ffd166;}
 
 .lab-code{
-  margin:0;
-  padding:20px;
-  border-radius:15px;
-  background:#050b19;
-  color:#e7eaf2;
-  overflow:auto;
-  line-height:1.7;
-  font-size:14px;
-  font-family:monospace;
+  margin:0;padding:20px;border-radius:15px;
+  background:#050b19;color:#e7eaf2;overflow:auto;
+  line-height:1.7;font-size:14px;font-family:monospace;
 }
 
 .lab-note{
-  margin-top:20px;
-  padding:15px 18px;
+  margin-top:20px;padding:15px 18px;
   border-left:4px solid #ffd166;
   background:rgba(255,209,102,0.08);
-  color:#d7dbea;
-  border-radius:8px;
+  color:#d7dbea;border-radius:8px;
 }
 
+/* GENERAL SECTIONS */
+.section{width:86%;margin:auto;padding:100px 0;}
 
-/* =========================
-   SECTIONS
-========================= */
+.section-title{text-align:center;font-size:45px;margin-bottom:55px;}
 
-.section{
-  width:86%;
-  margin:auto;
-  padding:100px 0;
-}
-
-.section-title{
-  text-align:center;
-  font-size:45px;
-  margin-bottom:55px;
-}
-
-
-/* =========================
-   ABOUT
-========================= */
-
+/* ABOUT */
 .about-box{
-  max-width:900px;
-  margin:auto;
-  padding:45px;
-  border-radius:30px;
-  background:rgba(255,255,255,0.07);
+  max-width:900px;margin:auto;padding:45px;
+  border-radius:30px;background:rgba(255,255,255,0.07);
   border:1px solid rgba(255,255,255,0.12);
-  backdrop-filter:blur(12px);
-  line-height:2;
-  font-size:18px;
-  color:#d9deec;
+  backdrop-filter:blur(12px);line-height:2;
+  font-size:18px;color:#d9deec;
 }
 
-
-/* =========================
-   SKILLS
-========================= */
-
+/* SKILLS */
 .skills-container{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:15px;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:15px;
 }
 
 .skill{
-  padding:14px 25px;
-  border-radius:30px;
+  padding:14px 25px;border-radius:30px;
   background:rgba(255,255,255,0.08);
   border:1px solid rgba(255,255,255,0.13);
-  transition:0.3s;
-  font-weight:500;
+  transition:0.3s;font-weight:500;
 }
 
-.skill:hover{
-  background:white;
-  color:#111;
-  transform:translateY(-5px);
-}
+.skill:hover{background:white;color:#111;transform:translateY(-5px);}
 
-
-/* =========================
-   LEARNING JOURNEY
-========================= */
-
-.timeline{
-  max-width:800px;
-  margin:auto;
-  position:relative;
-}
+/* LEARNING JOURNEY */
+.timeline{max-width:800px;margin:auto;position:relative;}
 
 .timeline::before{
-  content:"";
-  position:absolute;
-  left:20px;
-  top:0;
-  bottom:0;
-  width:2px;
-  background:rgba(255,255,255,0.2);
+  content:"";position:absolute;left:20px;top:0;bottom:0;
+  width:2px;background:rgba(255,255,255,0.2);
 }
 
-.timeline-item{
-  position:relative;
-  padding:0 0 35px 65px;
-}
+.timeline-item{position:relative;padding:0 0 35px 65px;}
 
 .timeline-dot{
-  position:absolute;
-  left:10px;
-  top:5px;
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  background:#ffd166;
-  box-shadow:0 0 15px rgba(255,209,102,0.5);
+  position:absolute;left:10px;top:5px;
+  width:22px;height:22px;border-radius:50%;
+  background:#ffd166;box-shadow:0 0 15px rgba(255,209,102,0.5);
 }
 
-.timeline-item h3{
-  font-size:21px;
-  margin-bottom:7px;
-}
+.timeline-item h3{font-size:21px;margin-bottom:7px;}
+.timeline-item p{color:#c5ccdd;line-height:1.7;}
 
-.timeline-item p{
-  color:#c5ccdd;
-  line-height:1.7;
-}
-
-
-/* =========================
-   PROJECTS
-========================= */
-
-.projects-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
-}
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;}
 
 .project-card{
-  padding:35px;
-  border-radius:28px;
+  padding:35px;border-radius:28px;
   background:rgba(255,255,255,0.07);
-  border:1px solid rgba(255,255,255,0.12);
-  transition:0.4s;
+  border:1px solid rgba(255,255,255,0.12);transition:0.4s;
 }
 
-.project-card:hover{
-  transform:translateY(-10px);
-}
+.project-card:hover{transform:translateY(-10px);}
+.project-card h3{font-size:26px;margin-bottom:15px;}
+.project-card p{color:#c8cede;line-height:1.8;margin-bottom:25px;}
 
-.project-card h3{
-  font-size:26px;
-  margin-bottom:15px;
-}
-
-.project-card p{
-  color:#c8cede;
-  line-height:1.8;
-  margin-bottom:25px;
-}
-
-
-/* =========================
-   CONTACT
-========================= */
-
+/* CONTACT */
 .contact-box{
-  max-width:800px;
-  margin:auto;
-  padding:60px 40px;
-  text-align:center;
-  border-radius:30px;
+  max-width:800px;margin:auto;padding:60px 40px;
+  text-align:center;border-radius:30px;
   background:rgba(255,255,255,0.07);
   border:1px solid rgba(255,255,255,0.12);
 }
 
-.contact-box h2{
-  font-size:40px;
-  margin-bottom:15px;
-}
+.contact-box h2{font-size:40px;margin-bottom:15px;}
+.contact-box p{color:#c8cede;font-size:18px;margin-bottom:30px;}
 
-.contact-box p{
-  color:#c8cede;
-  font-size:18px;
-  margin-bottom:30px;
-}
+/* FOOTER */
+.footer{text-align:center;padding:35px;color:#9da6bb;}
 
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer{
-  text-align:center;
-  padding:35px;
-  color:#9da6bb;
-}
-
-
-/* =========================
-   LIGHT MODE
-========================= */
-
-.light-mode{
-  background:#f4f6fb;
-  color:#111;
-}
-
-.light-mode::before,
-.light-mode::after{
-  opacity:0.12;
-}
+/* LIGHT MODE */
+.light-mode{background:#f4f6fb;color:#111;}
+.light-mode::before,.light-mode::after{opacity:0.12;}
 
 .light-mode .navbar{
   background:rgba(255,255,255,0.85);
   border-bottom:1px solid rgba(0,0,0,0.08);
 }
 
-.light-mode .logo,
-.light-mode .nav-links a{
-  color:#111;
-}
-
-.light-mode .nav-links a:hover{
-  color:#6045d8;
-}
+.light-mode .logo,.light-mode .nav-links a{color:#111;}
+.light-mode .nav-links a:hover{color:#6045d8;}
 
 .light-mode .badge,
 .light-mode .learning-card,
@@ -718,9 +370,7 @@ body::after{
 .light-mode .project-card,
 .light-mode .contact-box,
 .light-mode .lab-box{
-  background:white;
-  color:#111;
-  border-color:rgba(0,0,0,0.08);
+  background:white;color:#111;border-color:rgba(0,0,0,0.08);
 }
 
 .light-mode .hero-description,
@@ -731,248 +381,95 @@ body::after{
 .light-mode .project-card p,
 .light-mode .contact-box p,
 .light-mode .lab-subtitle,
-.light-mode .lab-info p{
-  color:#555;
+.light-mode .lab-info p{color:#555;}
+
+.light-mode .secondary-btn{color:#111;border-color:#222;}
+
+.light-mode .social-icons a{background:white;color:#111;}
+.light-mode .social-icons a:hover{background:#111;color:white;}
+.light-mode .progress-bar{background:#ddd;}
+.light-mode .timeline::before{background:#ccc;}
+
+.light-mode .lab-tab{background:#f4f4f4;color:#111;border-color:#ddd;}
+.light-mode .lab-tab.active{background:#ffd166;color:#111;}
+
+.light-mode .lab-info,.light-mode .lab-example{
+  background:#f8f9fc;border-color:#e4e6ec;
 }
 
-.light-mode .secondary-btn{
-  color:#111;
-  border-color:#222;
-}
+.light-mode .lab-note{color:#555;}
 
-.light-mode .social-icons a{
-  background:white;
-  color:#111;
-}
-
-.light-mode .social-icons a:hover{
-  background:#111;
-  color:white;
-}
-
-.light-mode .progress-bar{
-  background:#ddd;
-}
-
-.light-mode .timeline::before{
-  background:#ccc;
-}
-
-.light-mode .lab-tab{
-  background:#f4f4f4;
-  color:#111;
-  border-color:#ddd;
-}
-
-.light-mode .lab-tab.active{
-  background:#ffd166;
-  color:#111;
-}
-
-.light-mode .lab-info,
-.light-mode .lab-example{
-  background:#f8f9fc;
-  border-color:#e4e6ec;
-}
-
-.light-mode .lab-note{
-  color:#555;
-}
-
-
-/* =========================
-   ANIMATIONS
-========================= */
-
+/* ANIMATIONS */
 @keyframes float{
-
-  0%{
-    transform:translateY(0);
-  }
-
-  50%{
-    transform:translateY(-15px);
-  }
-
-  100%{
-    transform:translateY(0);
-  }
-
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
 }
 
 @keyframes slideLeft{
-
-  from{
-    opacity:0;
-    transform:translateX(-50px);
-  }
-
-  to{
-    opacity:1;
-    transform:translateX(0);
-  }
-
+  from{opacity:0;transform:translateX(-50px);}
+  to{opacity:1;transform:translateX(0);}
 }
 
 @keyframes slideRight{
-
-  from{
-    opacity:0;
-    transform:translateX(50px);
-  }
-
-  to{
-    opacity:1;
-    transform:translateX(0);
-  }
-
+  from{opacity:0;transform:translateX(50px);}
+  to{opacity:1;transform:translateX(0);}
 }
 
-
-/* =========================
-   MOBILE
-========================= */
-
+/* MOBILE */
 @media(max-width:900px){
-
-  .navbar{
-    padding:15px 5%;
-  }
-
-  .logo{
-    font-size:20px;
-  }
-
-  .nav-links{
-    gap:10px;
-  }
-
-  .nav-links a{
-    display:none;
-  }
+  .navbar{padding:15px 5%;}
+  .logo{font-size:20px;}
+  .nav-links{gap:10px;}
+  .nav-links a{display:none;}
 
   .hero{
-    flex-direction:column-reverse;
-    text-align:center;
+    flex-direction:column-reverse;text-align:center;
     padding:130px 5% 70px;
   }
 
-  .hero-left{
-    text-align:center;
-  }
+  .hero-left{text-align:center;}
+  .hero h1{font-size:45px;}
+  #typing-text{font-size:22px;}
+  .hero-description{font-size:16px;}
+  .hero-buttons{justify-content:center;}
+  .social-icons{justify-content:center;}
+  .profile-pic{width:250px;height:250px;}
 
-  .hero h1{
-    font-size:45px;
-  }
+  .learning-grid,.progress-grid,.projects-grid{grid-template-columns:1fr;}
 
-  #typing-text{
-    font-size:22px;
-  }
+  .section-title,.dashboard-title,.progress-title{font-size:35px;}
 
-  .hero-description{
-    font-size:16px;
-  }
-
-  .hero-buttons{
-    justify-content:center;
-  }
-
-  .social-icons{
-    justify-content:center;
-  }
-
-  .profile-pic{
-    width:250px;
-    height:250px;
-  }
-
-  .learning-grid,
-  .progress-grid,
-  .projects-grid{
-    grid-template-columns:1fr;
-  }
-
-  .section-title,
-  .dashboard-title,
-  .progress-title{
-    font-size:35px;
-  }
-
-  .section,
-  .learning-dashboard,
-  .progress-section,
-  .learning-lab{
-    width:90%;
-  }
-
-  .about-box{
-    padding:30px;
-  }
-
-  .lab-box{
-    padding:22px;
-  }
-
-  .lab-content{
-    grid-template-columns:1fr;
-  }
-
+  .section,.learning-dashboard,.progress-section,.learning-lab{width:90%;}
+  .about-box{padding:30px;}
+  .lab-box{padding:22px;}
+  .lab-content{grid-template-columns:1fr;}
 }
-
-
-/* =========================
-   END CSS
-========================= */
-
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =========================
-     NAVBAR
-========================= -->
-
 <nav class="navbar">
-
-  <div class="logo">
-    Janhavi Varma
-  </div>
+  <div class="logo">Janhavi Varma</div>
 
   <div class="nav-links">
-
     <button id="theme-toggle">🌙</button>
-
     <a href="#about">About</a>
     <a href="#learning">Learning</a>
     <a href="#lab">Lab</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
-
   </div>
-
 </nav>
 
-
-<!-- =========================
-     HERO
-========================= -->
-
 <section class="hero">
-
   <div class="hero-left">
 
-    <div class="badge">
-      🚀 Frontend Learner
-    </div>
+    <div class="badge">🚀 Frontend Learner</div>
 
-    <h1>
-      Hi, I'm <span>Janhavi 👋</span>
-    </h1>
+    <h1>Hi, I'm <span>Janhavi 👋</span></h1>
 
     <div id="typing-text"></div>
 
@@ -983,21 +480,16 @@ body::after{
     </p>
 
     <div class="hero-buttons">
-
-      <a href="https://github.com/janhavi-varma"
-         class="btn primary-btn">
+      <a href="https://github.com/janhavi-varma" class="btn primary-btn">
         View My GitHub
       </a>
 
-      <a href="#learning"
-         class="btn secondary-btn">
+      <a href="#learning" class="btn secondary-btn">
         What I'm Learning
       </a>
-
     </div>
 
     <div class="social-icons">
-
       <a href="https://github.com/janhavi-varma">
         <i class="fab fa-github"></i>
       </a>
@@ -1005,32 +497,16 @@ body::after{
       <a href="https://linkedin.com">
         <i class="fab fa-linkedin-in"></i>
       </a>
-
     </div>
-
   </div>
-
 
   <div class="hero-right">
-
-    <img src="profile.jpg"
-         alt="Janhavi Varma"
-         class="profile-pic">
-
+    <img src="profile.jpg" alt="Janhavi Varma" class="profile-pic">
   </div>
-
 </section>
 
-
-<!-- =========================
-     LEARNING DASHBOARD
-========================= -->
-
 <section class="learning-dashboard" id="learning">
-
-  <h2 class="dashboard-title">
-    My Learning Focus
-  </h2>
+  <h2 class="dashboard-title">My Learning Focus</h2>
 
   <p class="dashboard-subtitle">
     What I'm currently learning and practicing
@@ -1039,155 +515,87 @@ body::after{
   <div class="learning-grid">
 
     <div class="learning-card">
-
-      <div class="learning-icon">
-        <i class="fab fa-html5"></i>
-      </div>
-
+      <div class="learning-icon"><i class="fab fa-html5"></i></div>
       <h3>Currently Learning</h3>
-
       <p>
         Practicing HTML structure, semantic elements,
         page sections and creating clean website layouts.
       </p>
-
     </div>
 
-
     <div class="learning-card">
-
-      <div class="learning-icon">
-        <i class="fab fa-css3-alt"></i>
-      </div>
-
+      <div class="learning-icon"><i class="fab fa-css3-alt"></i></div>
       <h3>Currently Practicing</h3>
-
       <p>
         Working with CSS layouts, spacing, responsive design,
         colors, animations and improving the visual appearance of my websites.
       </p>
-
     </div>
 
-
     <div class="learning-card">
-
-      <div class="learning-icon">
-        <i class="fab fa-js"></i>
-      </div>
-
+      <div class="learning-icon"><i class="fab fa-js"></i></div>
       <h3>Next Learning Focus</h3>
-
       <p>
         Learning JavaScript fundamentals and using JavaScript
         to add simple interactions to my projects.
       </p>
-
     </div>
 
   </div>
-
 </section>
 
-
-<!-- =========================
-     PROGRESS
-========================= -->
-
 <section class="progress-section">
-
-  <h2 class="progress-title">
-    My Current Progress
-  </h2>
+  <h2 class="progress-title">My Current Progress</h2>
 
   <div class="progress-grid">
 
     <div class="progress-card">
-
       <div class="progress-top">
-        <span>HTML</span>
-        <span>Learning</span>
+        <span>HTML</span><span>Learning</span>
       </div>
-
       <div class="progress-bar">
         <div class="progress-fill html-progress"></div>
       </div>
-
     </div>
 
-
     <div class="progress-card">
-
       <div class="progress-top">
-        <span>CSS</span>
-        <span>Learning</span>
+        <span>CSS</span><span>Learning</span>
       </div>
-
       <div class="progress-bar">
         <div class="progress-fill css-progress"></div>
       </div>
-
     </div>
 
-
     <div class="progress-card">
-
       <div class="progress-top">
-        <span>JavaScript</span>
-        <span>Learning</span>
+        <span>JavaScript</span><span>Learning</span>
       </div>
-
       <div class="progress-bar">
         <div class="progress-fill js-progress"></div>
       </div>
-
     </div>
 
   </div>
-
 </section>
 
-
-<!-- =========================
-     INTERACTIVE LEARNING LAB
-========================= -->
-
 <section class="learning-lab" id="lab">
-
-  <h2 class="section-title">
-    Interactive Learning Lab
-  </h2>
+  <h2 class="section-title">Interactive Learning Lab</h2>
 
   <p class="lab-subtitle">
     A small JavaScript-powered section where I can explore what I'm learning.
   </p>
 
   <div class="lab-box">
-
     <div class="lab-tabs">
-
-      <button class="lab-tab active" data-topic="html">
-        HTML
-      </button>
-
-      <button class="lab-tab" data-topic="css">
-        CSS
-      </button>
-
-      <button class="lab-tab" data-topic="javascript">
-        JavaScript
-      </button>
-
+      <button class="lab-tab active" data-topic="html">HTML</button>
+      <button class="lab-tab" data-topic="css">CSS</button>
+      <button class="lab-tab" data-topic="javascript">JavaScript</button>
     </div>
 
-
     <div class="lab-content">
-
       <div class="lab-info">
-
-        <h3 id="lab-title">
-          HTML
-        </h3>
+        <h3 id="lab-title">HTML</h3>
 
         <p id="lab-description">
           Learning how HTML gives a webpage its structure using
@@ -1197,40 +605,24 @@ body::after{
         <div class="lab-note" id="lab-note">
           💡 My focus: creating clean and meaningful page structure.
         </div>
-
       </div>
 
-
       <div class="lab-example">
-
         <h4>Example</h4>
 
         <pre class="lab-code" id="lab-code">&lt;section&gt;
   &lt;h2&gt;My Learning&lt;/h2&gt;
   &lt;p&gt;Learning web development.&lt;/p&gt;
 &lt;/section&gt;</pre>
-
       </div>
-
     </div>
-
   </div>
-
 </section>
 
-
-<!-- =========================
-     ABOUT
-========================= -->
-
 <section class="section" id="about">
-
-  <h2 class="section-title">
-    About Me
-  </h2>
+  <h2 class="section-title">About Me</h2>
 
   <div class="about-box">
-
     I'm currently learning web development and improving my
     frontend skills through practice and personal projects.
 
@@ -1244,24 +636,13 @@ body::after{
 
     My goal is to keep learning consistently and improve
     one project at a time.
-
   </div>
-
 </section>
 
-
-<!-- =========================
-     SKILLS
-========================= -->
-
 <section class="section" id="skills">
-
-  <h2 class="section-title">
-    What I'm Learning
-  </h2>
+  <h2 class="section-title">What I'm Learning</h2>
 
   <div class="skills-container">
-
     <div class="skill">HTML</div>
     <div class="skill">CSS</div>
     <div class="skill">JavaScript</div>
@@ -1269,412 +650,240 @@ body::after{
     <div class="skill">UI Practice</div>
     <div class="skill">GitHub</div>
     <div class="skill">Website Design</div>
-
   </div>
-
 </section>
 
-
-<!-- =========================
-     LEARNING JOURNEY
-========================= -->
-
 <section class="section">
-
-  <h2 class="section-title">
-    My Learning Journey
-  </h2>
+  <h2 class="section-title">My Learning Journey</h2>
 
   <div class="timeline">
 
     <div class="timeline-item">
-
       <div class="timeline-dot"></div>
-
       <h3>Day 1 — Started My Portfolio</h3>
-
       <p>
         Created my first portfolio website and started
         learning through hands-on practice.
       </p>
-
     </div>
 
-
     <div class="timeline-item">
-
       <div class="timeline-dot"></div>
-
       <h3>Day 8 — Dark / Light Mode</h3>
-
       <p>
         Added a theme toggle and learned how JavaScript
         can change the appearance of a webpage.
       </p>
-
     </div>
 
-
     <div class="timeline-item">
-
       <div class="timeline-dot"></div>
-
       <h3>Day 12 — Portfolio Redesign</h3>
-
       <p>
         Worked on the layout, sections, animations and
         overall presentation of my portfolio.
       </p>
-
     </div>
 
-
     <div class="timeline-item">
-
       <div class="timeline-dot"></div>
-
       <h3>Day 15 — Learning Dashboard</h3>
-
       <p>
         Added a new learning dashboard to show what I'm
         currently learning and practicing.
       </p>
-
     </div>
 
-
     <div class="timeline-item">
-
       <div class="timeline-dot"></div>
-
       <h3>Day 16 — Interactive Learning Lab</h3>
-
       <p>
         Added an interactive learning section using JavaScript
         to switch between HTML, CSS and JavaScript topics.
       </p>
+    </div>
 
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <h3>Day 17 — Exploring New Ideas</h3>
+      <p>
+        Spent time reviewing my portfolio and exploring new ideas
+        for future improvements. Focused on making the website
+        more engaging, useful and visually appealing.
+      </p>
     </div>
 
   </div>
-
 </section>
 
-
-<!-- =========================
-     PROJECTS
-========================= -->
-
 <section class="section" id="projects">
-
-  <h2 class="section-title">
-    My Projects
-  </h2>
+  <h2 class="section-title">My Projects</h2>
 
   <div class="projects-grid">
 
     <div class="project-card">
-
-      <h3>
-        Portfolio Website
-      </h3>
-
+      <h3>Portfolio Website</h3>
       <p>
         My personal portfolio where I document my learning
         journey and practice HTML, CSS and JavaScript.
       </p>
 
-      <a href="https://janhavi-varma.github.io/"
-         class="btn primary-btn">
+      <a href="https://janhavi-varma.github.io/" class="btn primary-btn">
         Live Website
       </a>
-
     </div>
 
-
     <div class="project-card">
-
-      <h3>
-        Learning Journey
-      </h3>
-
+      <h3>Learning Journey</h3>
       <p>
         A record of my daily progress as I learn web
         development and build projects step by step.
       </p>
 
-      <a href="https://github.com/janhavi-varma"
-         class="btn primary-btn">
+      <a href="https://github.com/janhavi-varma" class="btn primary-btn">
         GitHub
       </a>
-
     </div>
 
   </div>
-
 </section>
-
-
-<!-- =========================
-     CONTACT
-========================= -->
 
 <section class="section" id="contact">
-
   <div class="contact-box">
+    <h2>Let's Connect</h2>
 
-    <h2>
-      Let's Connect
-    </h2>
+    <p>📧 janvi.varma.fsm@gmail.com</p>
 
-    <p>
-      📧 janvi.varma.fsm@gmail.com
-    </p>
-
-    <div class="hero-buttons"
-         style="justify-content:center;">
-
-      <a href="https://github.com/janhavi-varma"
-         class="btn primary-btn">
+    <div class="hero-buttons" style="justify-content:center;">
+      <a href="https://github.com/janhavi-varma" class="btn primary-btn">
         GitHub
       </a>
 
-      <a href="https://linkedin.com"
-         class="btn secondary-btn">
+      <a href="https://linkedin.com" class="btn secondary-btn">
         LinkedIn
       </a>
-
     </div>
-
   </div>
-
 </section>
 
-
-<!-- =========================
-     FOOTER
-========================= -->
-
 <footer class="footer">
-
   © 2026 Janhavi Varma
-  • Day 16 — Learning one step at a time 🚀
-
+  • Day 17 — Learning one step at a time 🚀
 </footer>
-
 
 <script>
 
-
-/* =========================
-   DARK / LIGHT MODE
-========================= */
-
-const toggleBtn =
-document.getElementById("theme-toggle");
+/* DARK / LIGHT MODE */
+const toggleBtn = document.getElementById("theme-toggle");
 
 toggleBtn.addEventListener("click", function(){
-
   document.body.classList.toggle("light-mode");
 
   if(document.body.classList.contains("light-mode")){
-
     toggleBtn.innerHTML = "☀️";
-
   }else{
-
     toggleBtn.innerHTML = "🌙";
-
   }
-
 });
 
-
-/* =========================
-   INTERACTIVE LEARNING LAB
-========================= */
-
+/* INTERACTIVE LEARNING LAB */
 const labData = {
-
-  html: {
-
+  html:{
     title:"HTML",
-
-    description:
-    "Learning how HTML gives a webpage its structure using elements such as headings, paragraphs, links, images and sections.",
-
-    note:
-    "💡 My focus: creating clean and meaningful page structure.",
-
-    code:
-`<section>
+    description:"Learning how HTML gives a webpage its structure using elements such as headings, paragraphs, links, images and sections.",
+    note:"💡 My focus: creating clean and meaningful page structure.",
+    code:`<section>
   <h2>My Learning</h2>
   <p>Learning web development.</p>
 </section>`
-
   },
 
-
-  css: {
-
+  css:{
     title:"CSS",
-
-    description:
-    "Practicing CSS layouts, spacing, colors, responsive design, borders, animations and improving the visual appearance of websites.",
-
-    note:
-    "🎨 My focus: making layouts clean, responsive and visually appealing.",
-
-    code:
-`.card {
+    description:"Practicing CSS layouts, spacing, colors, responsive design, borders, animations and improving the visual appearance of websites.",
+    note:"🎨 My focus: making layouts clean, responsive and visually appealing.",
+    code:`.card {
   padding: 25px;
   border-radius: 20px;
   display: grid;
   gap: 15px;
 }`
-
   },
 
-
-  javascript: {
-
+  javascript:{
     title:"JavaScript",
-
-    description:
-    "Learning JavaScript fundamentals and using events, functions and DOM manipulation to make webpages interactive.",
-
-    note:
-    "⚡ My focus: understanding how JavaScript can change a webpage through user interaction.",
-
-    code:
-`button.addEventListener("click", function(){
+    description:"Learning JavaScript fundamentals and using events, functions and DOM manipulation to make webpages interactive.",
+    note:"⚡ My focus: understanding how JavaScript can change a webpage through user interaction.",
+    code:`button.addEventListener("click", function(){
   document.body.classList.toggle("active");
 });`
-
   }
-
 };
 
-
-const labTabs =
-document.querySelectorAll(".lab-tab");
-
+const labTabs = document.querySelectorAll(".lab-tab");
 
 labTabs.forEach(function(tab){
-
   tab.addEventListener("click", function(){
-
     const topic = tab.dataset.topic;
-
     const data = labData[topic];
 
-    document.getElementById("lab-title")
-    .textContent = data.title;
-
-    document.getElementById("lab-description")
-    .textContent = data.description;
-
-    document.getElementById("lab-note")
-    .textContent = data.note;
-
-    document.getElementById("lab-code")
-    .textContent = data.code;
-
+    document.getElementById("lab-title").textContent = data.title;
+    document.getElementById("lab-description").textContent = data.description;
+    document.getElementById("lab-note").textContent = data.note;
+    document.getElementById("lab-code").textContent = data.code;
 
     labTabs.forEach(function(item){
-
       item.classList.remove("active");
-
     });
 
-
     tab.classList.add("active");
-
   });
-
 });
 
-
-/* =========================
-   TYPING EFFECT
-========================= */
-
+/* TYPING EFFECT */
 const texts = [
-
   "Frontend Learner",
   "Learning HTML & CSS",
   "Learning JavaScript",
   "Building Websites"
-
 ];
 
-
 let textIndex = 0;
-
 let charIndex = 0;
 
-
 function typeText(){
-
-  const typingElement =
-  document.getElementById("typing-text");
-
+  const typingElement = document.getElementById("typing-text");
 
   if(charIndex < texts[textIndex].length){
-
-    typingElement.textContent +=
-    texts[textIndex].charAt(charIndex);
-
+    typingElement.textContent += texts[textIndex].charAt(charIndex);
     charIndex++;
-
     setTimeout(typeText,90);
-
   }else{
-
     setTimeout(eraseText,1500);
-
   }
-
 }
 
-
 function eraseText(){
-
-  const typingElement =
-  document.getElementById("typing-text");
-
+  const typingElement = document.getElementById("typing-text");
 
   if(charIndex > 0){
-
-    typingElement.textContent =
-    texts[textIndex].substring(0,charIndex - 1);
-
+    typingElement.textContent = texts[textIndex].substring(0,charIndex - 1);
     charIndex--;
-
     setTimeout(eraseText,50);
-
   }else{
-
     textIndex++;
 
     if(textIndex >= texts.length){
-
       textIndex = 0;
-
     }
 
     setTimeout(typeText,400);
-
   }
-
 }
 
-
 typeText();
-
 
 </script>
 
 </body>
-
 </html>
