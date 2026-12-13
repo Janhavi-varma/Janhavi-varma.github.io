@@ -2,1690 +2,1484 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Janhavi Varma's frontend learning portfolio.">
-<meta name="theme-color" content="#090d1f">
-<title>Janhavi Varma | Frontend Learner</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-<style>
-:root {
-  --bg: #090d1f;
-  --panel: rgba(19,29,57,.78);
-  --panel2: #151f3d;
-  --text: #f4f6ff;
-  --muted: #a6b0cc;
-  --line: rgba(180,195,255,.14);
-  --accent: #8b7cff;
-  --accent2: #45d6c5;
-  --pink: #ff79b8;
-  --shadow: 0 24px 70px rgba(0,0,0,.28);
-  --nav: rgba(9,13,31,.78);
-}
-
-body.light {
-  --bg: #f4f6ff;
-  --panel: rgba(255,255,255,.82);
-  --panel2: #fff;
-  --text: #17203a;
-  --muted: #5d6885;
-  --line: rgba(42,58,105,.14);
-  --accent: #6754e8;
-  --accent2: #078f85;
-  --pink: #d94f91;
-  --shadow: 0 24px 70px rgba(35,45,90,.12);
-  --nav: rgba(245,247,255,.82);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 95px;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  overflow-x: hidden;
-  transition: background .35s, color .35s;
-}
-
-body:before,
-body:after {
-  content: "";
-  position: fixed;
-  width: 440px;
-  height: 440px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: .18;
-  z-index: -1;
-  pointer-events: none;
-}
-
-body:before {
-  background: var(--accent);
-  top: -190px;
-  left: -160px;
-}
-
-body:after {
-  background: var(--accent2);
-  right: -190px;
-  bottom: -190px;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.container {
-  width: min(1160px, 88%);
-  margin: auto;
-}
-
-.top-progress {
-  position: fixed;
-  z-index: 2000;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0;
-  background: linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));
-}
-
-.navbar {
-  position: fixed;
-  z-index: 1500;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background: var(--nav);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav-inner {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  font: 700 1.35rem 'Space Grotesk';
-  letter-spacing: -.7px;
-}
-
-.brand span {
-  color: var(--accent);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-}
-
-.nav-links a {
-  font-size: .9rem;
-  color: var(--muted);
-  transition: .2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--accent);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.icon-btn,
-.menu-btn {
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: var(--panel);
-  color: var(--text);
-}
-
-.menu-btn {
-  display: none;
-}
-
-.hero {
-  min-height: 740px;
-  padding: 150px 0 90px;
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 55px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  border-radius: 30px;
-  padding: 8px 14px;
-  color: var(--muted);
-  font-size: .83rem;
-  margin-bottom: 24px;
-}
-
-.pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent2);
-  box-shadow: 0 0 0 5px rgba(69,214,197,.12);
-}
-
-h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', sans-serif;
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: clamp(2.8rem,6vw,5.2rem);
-  letter-spacing: -3px;
-  margin-bottom: 18px;
-}
-
-.gradient {
-  background: linear-gradient(100deg,var(--accent),var(--accent2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-role {
-  font-size: 1.25rem;
-  color: var(--muted);
-  min-height: 34px;
-  margin-bottom: 18px;
-}
-
-.hero-role strong {
-  color: var(--accent2);
-}
-
-.hero-copy {
-  max-width: 610px;
-  color: var(--muted);
-  font-size: 1.04rem;
-  margin-bottom: 30px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 19px;
-  border-radius: 13px;
-  font-weight: 700;
-  font-size: .92rem;
-  border: 1px solid var(--line);
-  transition: .2s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.btn-primary {
-  background: linear-gradient(110deg,var(--accent),#6e9cff);
-  color: white;
-  border: 0;
-  box-shadow: 0 12px 28px rgba(112,105,245,.25);
-}
-
-.btn-ghost {
-  background: var(--panel);
-  color: var(--text);
-}
-
-.hero-visual {
-  display: grid;
-  place-items: center;
-  position: relative;
-  min-height: 430px;
-}
-
-.orbit {
-  width: min(390px,85vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  position: relative;
-  background: radial-gradient(circle,var(--panel2),transparent 68%);
-}
-
-.orbit:before,
-.orbit:after {
-  content: "";
-  position: absolute;
-  border: 1px dashed var(--line);
-  border-radius: 50%;
-}
-
-.orbit:before {
-  inset: 28px;
-}
-
-.orbit:after {
-  inset: 58px;
-}
-
-/* Your original profile photo */
-.profile-frame {
-  width: 235px;
-  height: 235px;
-  border-radius: 50%;
-  padding: 8px;
-  background: linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));
-  z-index: 2;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.profile-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  display: block;
-}
-
-.float-chip {
-  position: absolute;
-  z-index: 3;
-  padding: 11px 14px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  font-size: .83rem;
-  color: var(--muted);
-  backdrop-filter: blur(12px);
-}
-
-.float-chip b {
-  color: var(--text);
-}
-
-.chip-one {
-  top: 60px;
-  left: -5px;
-}
-
-.chip-two {
-  right: -15px;
-  bottom: 80px;
-}
-
-.chip-three {
-  bottom: 15px;
-  left: 35px;
-}
-
-.orbit-dot {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--accent2);
-  box-shadow: 0 0 20px var(--accent2);
-}
-
-.dot-a {
-  top: 35px;
-  right: 80px;
-}
-
-.dot-b {
-  bottom: 65px;
-  right: 35px;
-  background: var(--pink);
-  box-shadow: 0 0 20px var(--pink);
-}
-
-.section {
-  padding: 80px 0;
-}
-
-.section-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 34px;
-}
-
-.kicker {
-  color: var(--accent2);
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.section-title {
-  font-size: clamp(2rem,4vw,3rem);
-  letter-spacing: -1.5px;
-}
-
-.section-sub {
-  max-width: 530px;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(15px);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 22px;
-}
-
-.about-card {
-  padding: 30px;
-}
-
-.about-card p {
-  color: var(--muted);
-  margin-top: 13px;
-}
-
-.about-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.fact {
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--panel2);
-}
-
-.fact small {
-  display: block;
-  color: var(--muted);
-  font-size: .76rem;
-}
-
-.fact b {
-  font-size: .96rem;
-}
-
-.focus-card {
-  padding: 28px;
-}
-
-.focus-item {
-  display: flex;
-  gap: 14px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.focus-item:last-child {
-  border: 0;
-}
-
-.focus-icon {
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: rgba(139,124,255,.14);
-  color: var(--accent);
-}
-
-.focus-item p {
-  font-size: .87rem;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 15px;
-  margin-top: 24px;
-}
-
-.stat {
-  padding: 23px;
-  text-align: center;
-}
-
-.stat strong {
-  font: 700 2rem 'Space Grotesk';
-  display: block;
-  color: var(--accent2);
-}
-
-.stat span {
-  font-size: .84rem;
-  color: var(--muted);
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 17px;
-}
-
-.skill-card {
-  padding: 23px;
-  transition: .25s;
-}
-
-.skill-card:hover,
-.project-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(139,124,255,.45);
-}
-
-.skill-top {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 15px;
-}
-
-.skill-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  background: rgba(139,124,255,.14);
-  color: var(--accent);
-}
-
-.skill-card p {
-  font-size: .88rem;
-  color: var(--muted);
-  min-height: 58px;
-}
-
-.level {
-  display: flex;
-  justify-content: space-between;
-  font-size: .76rem;
-  color: var(--muted);
-  margin: 18px 0 8px;
-}
-
-.bar {
-  height: 7px;
-  border-radius: 20px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  width: var(--w);
-  background: linear-gradient(90deg,var(--accent),var(--accent2));
-  border-radius: 20px;
-}
-
-.note {
-  color: var(--muted);
-  font-size: .8rem;
-  margin-top: 16px;
-}
-
-.project-toolbar {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.filter {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
-  padding: 9px 15px;
-  border-radius: 30px;
-}
-
-.filter.active,
-.filter:hover {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 20px;
-}
-
-.project-card {
-  padding: 27px;
-  transition: .25s;
-  display: flex;
-  flex-direction: column;
-  min-height: 270px;
-}
-
-.project-icon {
-  width: 53px;
-  height: 53px;
-  border-radius: 16px;
-  background: rgba(69,214,197,.13);
-  color: var(--accent2);
-  display: grid;
-  place-items: center;
-  font-size: 1.45rem;
-  margin-bottom: 20px;
-}
-
-.project-card p {
-  color: var(--muted);
-  margin: 12px 0 20px;
-}
-
-.tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  margin-bottom: 20px;
-}
-
-.tags span {
-  font-size: .72rem;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
-
-.project-links {
-  display: flex;
-  gap: 15px;
-  font-size: .86rem;
-  font-weight: 700;
-}
-
-.project-links a {
-  color: var(--accent2);
-}
-
-.journey-grid {
-  display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 22px;
-}
-
-.journey-intro {
-  padding: 28px;
-}
-
-.journey-intro p {
-  color: var(--muted);
-  margin-top: 14px;
-}
-
-.timeline {
-  padding: 27px;
-}
-
-.timeline-item {
-  position: relative;
-  padding: 0 0 27px 32px;
-  border-left: 1px solid var(--line);
-}
-
-.timeline-item:last-child {
-  border-left-color: transparent;
-  padding-bottom: 0;
-}
-
-.timeline-item:before {
-  content: "";
-  position: absolute;
-  left: -6px;
-  top: 5px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--accent2);
-  box-shadow: 0 0 0 5px rgba(69,214,197,.12);
-}
-
-.timeline-item small {
-  color: var(--accent2);
-  font-weight: 700;
-}
-
-.timeline-item p {
-  color: var(--muted);
-  font-size: .9rem;
-  margin-top: 6px;
-}
-
-.lab {
-  padding: 30px;
-}
-
-.lab-layout {
-  display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 24px;
-}
-
-.lab-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-}
-
-.lab-tab {
-  padding: 9px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--panel2);
-  color: var(--muted);
-}
-
-.lab-tab.active {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
-}
-
-.lab-description {
-  color: var(--muted);
-}
-
-.code-window {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  background: #0c1225;
-  color: #e8edff;
-}
-
-.window-head {
-  padding: 12px 15px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-  font-size: .8rem;
-  color: #aeb9d8;
-}
-
-.window-head span {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ff7185;
-  margin-right: 5px;
-}
-
-.code-window pre {
-  padding: 22px;
-  white-space: pre-wrap;
-  overflow: auto;
-  font: .87rem/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;
-  color: #b8e6df;
-}
-
-.lab-tip {
-  padding: 13px 15px;
-  margin-top: 14px;
-  border-radius: 12px;
-  background: rgba(69,214,197,.08);
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-.contact-card {
-  padding: 30px;
-}
-
-.contact-card p {
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-.footer {
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.back-top {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  width: 45px;
-  height: 45px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--accent);
-  color: white;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: .25s;
-  z-index: 900;
-}
-
-.back-top.show {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity .7s, transform .7s;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.empty-state {
-  display: none;
-  color: var(--muted);
-  padding: 20px;
-}
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 25px;
-  transform: translate(-50%,20px);
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  padding: 12px 18px;
-  border-radius: 12px;
-  opacity: 0;
-  pointer-events: none;
-  transition: .25s;
-  z-index: 2000;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%,0);
-}
-
-@media(max-width:900px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding-top: 130px;
-  }
-
-  .hero-visual {
-    min-height: 390px;
-    grid-row: 1;
-  }
-
-  .hero-content {
-    text-align: center;
-  }
-
-  .hero-copy {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-buttons {
-    justify-content: center;
-  }
-
-  .about-grid,
-  .journey-grid,
-  .lab-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .stats {
-    grid-template-columns: repeat(2,1fr);
-  }
-}
-
-@media(max-width:680px) {
-  .container {
-    width: 90%;
-  }
-
-  .nav-inner {
-    height: 68px;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    padding: 18px 5%;
-    display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 17px;
-    background: var(--nav);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    width: 100%;
-  }
-
-  .hero {
-    padding-top: 105px;
-    min-height: auto;
-  }
-
-  .hero-visual {
-    min-height: 310px;
-  }
-
-  .orbit {
-    width: 290px;
-  }
-
-  .profile-frame {
-    width: 175px;
-    height: 175px;
-  }
-
-  .chip-one {
-    top: 25px;
-    left: -12px;
-  }
-
-  .chip-two {
-    right: -12px;
-    bottom: 50px;
-  }
-
-  .chip-three {
-    bottom: 0;
-    left: 8px;
-  }
-
-  .section {
-    padding: 62px 0;
-  }
-
-  .section-head {
-    display: block;
-  }
-
-  .skills-grid,
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stats {
-    gap: 10px;
-  }
-
-  .stat {
-    padding: 16px 8px;
-  }
-
-  .stat strong {
-    font-size: 1.6rem;
-  }
-
-  .about-facts {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .panel {
-    border-radius: 18px;
-  }
-
-  .lab {
-    padding: 20px;
-  }
-
-  .footer-inner {
-    display: block;
-  }
-
-  .footer-inner span {
-    display: block;
-    margin-top: 6px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *:before,
-  *:after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <title>Janhavi Varma | Frontend Learner</title>
+  <meta name="description" content="Janhavi Varma's personal portfolio — frontend learning, projects, skills and interactive experiments.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #080d1c;
+      --bg-soft: #0e1629;
+      --card: rgba(20, 31, 55, .78);
+      --card-solid: #121e35;
+      --text: #f4f7ff;
+      --muted: #a5b1c9;
+      --accent: #8b7cff;
+      --accent-2: #38d9d0;
+      --border: rgba(159, 174, 211, .17);
+      --shadow: 0 20px 60px rgba(0, 0, 0, .22);
+      --nav: rgba(8, 13, 28, .78);
+    }
+
+    body.light-mode {
+      --bg: #f3f5fc;
+      --bg-soft: #e9edfa;
+      --card: rgba(255, 255, 255, .85);
+      --card-solid: #ffffff;
+      --text: #17213a;
+      --muted: #5e6a83;
+      --accent: #6654df;
+      --accent-2: #008f91;
+      --border: rgba(70, 82, 125, .16);
+      --shadow: 0 18px 50px rgba(38, 47, 83, .09);
+      --nav: rgba(243, 245, 252, .85);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(110, 92, 255, .13), transparent 30%),
+        radial-gradient(circle at 88% 35%, rgba(35, 207, 205, .09), transparent 27%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent-2);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Outfit", sans-serif;
+      line-height: 1.2;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      max-width: 620px;
+      color: var(--muted);
+      margin: auto;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scroll progress */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      z-index: 2000;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      width: 100%;
+      background: var(--nav);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .91rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent-2); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .icon-button:hover {
+      color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle { display: none; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 125px 0 75px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 15px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--accent-2);
+      background: var(--card);
+      font-size: .85rem;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #35d49b;
+      box-shadow: 0 0 12px #35d49b;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 21px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, var(--accent), #6a65db);
+      color: white;
+      border: none;
+    }
+
+    .btn-outline {
+      color: var(--text);
+      background: var(--card);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: min(330px, 100%);
+      aspect-ratio: 1;
+      margin: auto;
+    }
+
+    .hero-image-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent-2), var(--accent));
+      animation: spin 12s linear infinite;
+    }
+
+    .hero-image {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 8px solid var(--bg);
+      background: var(--card-solid);
+    }
+
+    .floating-note {
+      position: absolute;
+      bottom: 18px;
+      left: -38px;
+      padding: 12px 16px;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .glass-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 15px;
+    }
+
+    .glass-card p { color: var(--muted); }
+
+    .learning-points {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin-top: 18px;
+    }
+
+    .learning-points li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .learning-points i { color: var(--accent-2); }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 23px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .skill-card i {
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .skill-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .skill-card p { color: var(--muted); font-size: .92rem; }
+
+    /* Day 18 project showcase */
+    .project-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 9px 17px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .project-count {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 23px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: transform .25s, border-color .25s, opacity .25s;
+      animation: cardIn .35s ease both;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--accent);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-visual {
+      min-height: 175px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139,124,255,.32), transparent 40%),
+        linear-gradient(135deg, #172444, #111a31);
+    }
+
+    .project-visual i {
+      font-size: 3.6rem;
+      color: #c5c0ff;
+      transition: transform .3s;
+    }
+
+    .project-card:hover .project-visual i { transform: scale(1.13) rotate(-5deg); }
+
+    .project-number {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      color: rgba(255,255,255,.7);
+      font-size: .78rem;
+      letter-spacing: 1px;
+    }
+
+    .project-content {
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-category {
+      color: var(--accent-2);
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-content h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: .94rem;
+      margin-bottom: 17px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      margin-bottom: 20px;
+    }
+
+    .tech-tags span {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .77rem;
+    }
+
+    .project-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .details-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent-2);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .details-btn:hover { color: var(--accent); }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 35px;
+      grid-column: 1 / -1;
+    }
+
+    /* Project details modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, .72);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-panel {
+      position: relative;
+      width: min(620px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      box-shadow: var(--shadow);
+      animation: modalIn .25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(15px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 15px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .modal-panel h3 {
+      font-size: 1.7rem;
+      margin: 12px 35px 15px 0;
+    }
+
+    .modal-panel p { color: var(--muted); margin-bottom: 18px; }
+
+    .modal-panel h4 { margin: 22px 0 9px; }
+
+    .modal-panel ul {
+      padding-left: 21px;
+      color: var(--muted);
+    }
+
+    .modal-panel li { margin-bottom: 7px; }
+
+    /* Learning lab */
+    .lab-card {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 17px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lab-tab {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 16px;
+      background: var(--bg-soft);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .lab-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .lab-content { padding: 25px; }
+
+    .lab-content h3 { margin-bottom: 10px; }
+
+    .lab-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .code-window {
+      background: #090e1b;
+      color: #dce6ff;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+      font: .9rem/1.8 monospace;
+      white-space: pre-wrap;
+    }
+
+    .code-window .code-green { color: #75e0ad; }
+    .code-window .code-purple { color: #b8a7ff; }
+    .code-window .code-blue { color: #75caff; }
+
+    /* Timeline */
+    .timeline {
+      max-width: 720px;
+      margin: auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 30px 43px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 4px;
+      top: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .timeline-item h3 { margin-bottom: 7px; }
+    .timeline-item p { color: var(--muted); }
+
+    .day-label {
+      display: inline-block;
+      color: var(--accent-2);
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    /* Contact / footer */
+    .closing-card {
+      text-align: center;
+      padding: 45px 25px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .closing-card h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    .closing-card p {
+      max-width: 600px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Back to top */
+    #back-to-top {
+      position: fixed;
+      right: 23px;
+      bottom: 23px;
+      z-index: 900;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: .25s;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .hero-grid { gap: 35px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 16px; }
+    }
+
+    @media (max-width: 700px) {
+      .section { padding: 75px 0; }
+
+      .menu-toggle { display: inline-grid; place-items: center; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .hero { padding-top: 125px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-description { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-image-wrap { width: min(260px, 75%); grid-row: 1; }
+      .floating-note { left: -20px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-toolbar { align-items: flex-start; }
+      .modal-panel { padding: 25px 20px; }
+    }
+
+    @media (max-width: 460px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: -1px; }
+      .filter-list { gap: 7px; }
+      .filter-btn { padding: 8px 12px; font-size: .84rem; }
+      .glass-card { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="top-progress" id="topProgress"></div>
+  <div id="scroll-progress"></div>
 
-<header class="navbar">
-  <div class="container nav-inner">
-    <a class="brand" href="#home">Janhavi<span>.</span>Varma</a>
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">Janhavi<span>.</span></a>
 
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#home" class="active">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#journey">Journey</a>
-      <a href="#lab">Learning Lab</a>
-      <a href="#contact">Contact</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#lab">Learning Lab</a></li>
+        <li><a href="#journey">Journey</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle dark and light mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </nav>
+  </header>
 
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-      <button class="menu-btn" id="menuToggle" aria-label="Open menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </div>
-  </div>
-</header>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Frontend Learner
+          </div>
 
-<main>
-<section class="container hero" id="home">
-  <div class="hero-content reveal">
-    <div class="eyebrow">
-      <span class="pulse"></span>
-      Learning by building, one step at a time
-    </div>
+          <h1>Hi, I'm <span class="gradient-text">Janhavi Varma</span></h1>
+          <h2>I'm learning <span class="gradient-text" id="typing-text">Frontend Development</span></h2>
 
-    <h1>Hello, I'm<br><span class="gradient">Janhavi Varma.</span></h1>
+          <p class="hero-description">
+            Welcome to my learning space! I'm exploring web development,
+            practising new concepts, and building projects one step at a time.
+          </p>
 
-    <div class="hero-role">
-      I'm a <strong id="typedRole">Frontend Learner</strong>
-    </div>
-
-    <p class="hero-copy">
-      I'm learning how to turn ideas into clear, responsive and interactive web experiences.
-      This portfolio is where I share what I'm learning, the things I build, and the progress
-      I make along the way.
-    </p>
-
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="#projects">
-        <i class="fa-solid fa-code"></i> Explore my work
-      </a>
-      <a class="btn btn-ghost" href="#contact">
-        <i class="fa-regular fa-paper-plane"></i> Get in touch
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-visual reveal">
-    <div class="orbit">
-      <span class="orbit-dot dot-a"></span>
-      <span class="orbit-dot dot-b"></span>
-
-      <div class="profile-frame">
-        <img src="profile.jpg" alt="Janhavi Varma">
-      </div>
-
-      <div class="float-chip chip-one"><b>HTML</b> · Structure</div>
-      <div class="float-chip chip-two"><b>CSS</b> · Design</div>
-      <div class="float-chip chip-three"><b>JavaScript</b> · Interaction</div>
-    </div>
-  </div>
-</section>
-
-<section class="section container" id="about">
-  <div class="section-head reveal">
-    <div>
-      <div class="kicker">A little about me</div>
-      <h2 class="section-title">Curious mind. <span class="gradient">Growing skills.</span></h2>
-      <p class="section-sub">
-        A little introduction, what I'm focusing on, and how I'm approaching my learning journey.
-      </p>
-    </div>
-  </div>
-
-  <div class="about-grid">
-    <article class="panel about-card reveal">
-      <h3>My learning story</h3>
-      <p>
-        I'm currently learning frontend development through practice and personal projects.
-        I enjoy experimenting with layouts, improving the look and feel of pages, and
-        understanding how HTML, CSS and JavaScript work together.
-      </p>
-      <p>
-        Rather than rushing, I want to build a strong foundation, try ideas, learn from
-        mistakes and keep improving each project.
-      </p>
-
-      <div class="about-facts">
-        <div class="fact"><small>Current focus</small><b>Frontend fundamentals</b></div>
-        <div class="fact"><small>Learning approach</small><b>Practice & build</b></div>
-        <div class="fact"><small>Tools I use</small><b>VS Code · GitHub</b></div>
-        <div class="fact"><small>Next goal</small><b>Build more projects</b></div>
-      </div>
-    </article>
-
-    <aside class="panel focus-card reveal">
-      <h3>What I'm focusing on</h3>
-
-      <div class="focus-item">
-        <div class="focus-icon"><i class="fa-brands fa-html5"></i></div>
-        <div>
-          <b>HTML foundations</b>
-          <p>Semantic structure, accessible content and clean page sections.</p>
-        </div>
-      </div>
-
-      <div class="focus-item">
-        <div class="focus-icon"><i class="fa-brands fa-css3-alt"></i></div>
-        <div>
-          <b>CSS & responsive layouts</b>
-          <p>Spacing, visual hierarchy, layouts, transitions and mobile-friendly design.</p>
-        </div>
-      </div>
-
-      <div class="focus-item">
-        <div class="focus-icon"><i class="fa-brands fa-js"></i></div>
-        <div>
-          <b>JavaScript practice</b>
-          <p>DOM interaction, events and small features that make pages useful.</p>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <div class="stats reveal">
-    <div class="panel stat"><strong>03</strong><span>Core technologies</span></div>
-    <div class="panel stat"><strong>01</strong><span>Personal portfolio</span></div>
-    <div class="panel stat"><strong>100</strong><span>Day learning challenge</span></div>
-    <div class="panel stat"><strong>∞</strong><span>Ideas to explore</span></div>
-  </div>
-</section>
-
-<section class="section container" id="skills">
-  <div class="section-head reveal">
-    <div>
-      <div class="kicker">My learning toolkit</div>
-      <h2 class="section-title">Skills I'm <span class="gradient">developing</span></h2>
-      <p class="section-sub">
-        These cards describe my current learning focus, not professional skill ratings.
-      </p>
-    </div>
-  </div>
-
-  <div class="skills-grid">
-    <article class="panel skill-card reveal">
-      <div class="skill-top">
-        <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
-        <h3>HTML</h3>
-      </div>
-      <p>Building meaningful page structure with headings, paragraphs, links, forms and semantic elements.</p>
-      <div class="level"><span>Learning focus</span><span>Structure</span></div>
-      <div class="bar"><span style="--w:76%"></span></div>
-    </article>
-
-    <article class="panel skill-card reveal">
-      <div class="skill-top">
-        <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
-        <h3>CSS</h3>
-      </div>
-      <p>Practicing layouts, spacing, colors, responsive design, transitions and visual polish.</p>
-      <div class="level"><span>Learning focus</span><span>Design</span></div>
-      <div class="bar"><span style="--w:68%"></span></div>
-    </article>
-
-    <article class="panel skill-card reveal">
-      <div class="skill-top">
-        <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
-        <h3>JavaScript</h3>
-      </div>
-      <p>Exploring variables, functions, events and DOM updates to add simple interactions.</p>
-      <div class="level"><span>Learning focus</span><span>Interactivity</span></div>
-      <div class="bar"><span style="--w:42%"></span></div>
-    </article>
-
-    <article class="panel skill-card reveal">
-      <div class="skill-top">
-        <div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-        <h3>Responsive UI</h3>
-      </div>
-      <p>Making page layouts adapt to different screen sizes and feel comfortable to use.</p>
-      <div class="level"><span>Learning focus</span><span>Adaptability</span></div>
-      <div class="bar"><span style="--w:58%"></span></div>
-    </article>
-
-    <article class="panel skill-card reveal">
-      <div class="skill-top">
-        <div class="skill-icon"><i class="fa-brands fa-github"></i></div>
-        <h3>GitHub</h3>
-      </div>
-      <p>Using repositories and GitHub Pages to save, update and publish my practice work.</p>
-      <div class="level"><span>Learning focus</span><span>Workflow</span></div>
-      <div class="bar"><span style="--w:52%"></span></div>
-    </article>
-
-    <article class="panel skill-card reveal">
-      <div class="skill-top">
-        <div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-        <h3>UI exploration</h3>
-      </div>
-      <p>Trying typography, visual hierarchy, card layouts, colors and small motion effects.</p>
-      <div class="level"><span>Learning focus</span><span>Experimenting</span></div>
-      <div class="bar"><span style="--w:61%"></span></div>
-    </article>
-  </div>
-
-  <p class="note">
-    Progress bars are visual learning indicators, not test scores or formal proficiency measurements.
-  </p>
-</section>
-
-<section class="section container" id="projects">
-  <div class="section-head reveal">
-    <div>
-      <div class="kicker">Things I've been building</div>
-      <h2 class="section-title">Selected <span class="gradient">projects</span></h2>
-      <p class="section-sub">
-        A small collection of my practice work. Use the filters to explore the categories.
-      </p>
-    </div>
-  </div>
-
-  <div class="project-toolbar reveal">
-    <button class="filter active" data-filter="all">All work</button>
-    <button class="filter" data-filter="website">Websites</button>
-    <button class="filter" data-filter="learning">Learning</button>
-  </div>
-
-  <div class="projects-grid" id="projectsGrid">
-    <article class="panel project-card reveal" data-category="website">
-      <div class="project-icon"><i class="fa-solid fa-window-maximize"></i></div>
-      <h3>Personal Portfolio</h3>
-      <p>
-        A personal website to introduce myself, share what I'm learning and document my frontend practice.
-      </p>
-      <div class="tags">
-        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span>
-      </div>
-      <div class="project-links"><span>Personal learning project</span></div>
-    </article>
-
-    <article class="panel project-card reveal" data-category="learning">
-      <div class="project-icon"><i class="fa-solid fa-flask"></i></div>
-      <h3>Interactive Learning Lab</h3>
-      <p>
-        A small section inside my portfolio that switches between HTML, CSS and JavaScript examples using JavaScript.
-      </p>
-      <div class="tags">
-        <span>DOM</span><span>JavaScript</span><span>Practice</span>
-      </div>
-      <div class="project-links"><span>Personal learning project</span></div>
-    </article>
-  </div>
-
-  <p class="empty-state" id="emptyState">No projects in this category yet.</p>
-</section>
-
-<section class="section container" id="journey">
-  <div class="section-head reveal">
-    <div>
-      <div class="kicker">Small steps add up</div>
-      <h2 class="section-title">My learning <span class="gradient">journey</span></h2>
-      <p class="section-sub">
-        A few milestones from the process of building and improving this portfolio.
-      </p>
-    </div>
-  </div>
-
-  <div class="journey-grid">
-    <article class="panel journey-intro reveal">
-      <h3>Consistency over speed</h3>
-      <p>
-        I'm using this 100-day portfolio journey to practice regularly and make visible improvements.
-        Each milestone represents something I explored or built along the way.
-      </p>
-      <p>
-        There is still a lot to learn, and that's what makes the process exciting.
-      </p>
-    </article>
-
-    <div class="panel timeline reveal">
-      <div class="timeline-item">
-        <small>DAY 1</small>
-        <h3>Started my portfolio</h3>
-        <p>Created my first portfolio website and began learning through hands-on practice.</p>
-      </div>
-
-      <div class="timeline-item">
-        <small>DAY 8</small>
-        <h3>Dark / Light mode</h3>
-        <p>Added a theme toggle and explored how JavaScript can change a webpage's appearance.</p>
-      </div>
-
-      <div class="timeline-item">
-        <small>DAY 12</small>
-        <h3>Portfolio redesign</h3>
-        <p>Worked on the layout, sections, animations and overall presentation.</p>
-      </div>
-
-      <div class="timeline-item">
-        <small>DAY 15</small>
-        <h3>Learning dashboard</h3>
-        <p>Added a dashboard to show the topics I'm currently learning and practicing.</p>
-      </div>
-
-      <div class="timeline-item">
-        <small>DAY 16</small>
-        <h3>Interactive learning lab</h3>
-        <p>Added a JavaScript-powered section to switch between HTML, CSS and JavaScript topics.</p>
-      </div>
-
-      <div class="timeline-item">
-        <small>DAY 17</small>
-        <h3>Portfolio experience upgrade</h3>
-        <p>
-          Reworked the overall portfolio experience with a new responsive layout, clearer sections,
-          project filters, improved navigation and interactive details.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section container" id="lab">
-  <div class="section-head reveal">
-    <div>
-      <div class="kicker">Learn by experimenting</div>
-      <h2 class="section-title">Interactive <span class="gradient">learning lab</span></h2>
-      <p class="section-sub">
-        Choose a topic to see a short explanation and a small code example.
-      </p>
-    </div>
-  </div>
-
-  <div class="panel lab reveal">
-    <div class="lab-layout">
-      <div>
-        <h3 id="labTitle">HTML gives a page structure</h3>
-        <p class="lab-description" id="labDescription">
-          HTML uses elements to organise content into headings, paragraphs and sections.
-        </p>
-
-        <div class="lab-tabs">
-          <button class="lab-tab active" data-topic="html">HTML</button>
-          <button class="lab-tab" data-topic="css">CSS</button>
-          <button class="lab-tab" data-topic="js">JavaScript</button>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Projects <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#about" class="btn btn-outline">
+              About Me
+            </a>
+          </div>
         </div>
 
-        <div class="lab-tip" id="labTip">
-          💡 Try changing the example and notice how each element has a purpose.
+        <div class="hero-image-wrap reveal">
+          <div class="hero-image-ring"></div>
+          <img class="hero-image" src="profile.jpg" alt="Janhavi Varma">
+          <div class="floating-note">
+            <i class="fa-solid fa-code gradient-text"></i>
+            Learning by building
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="code-window">
-        <div class="window-head">
-          <span></span><span></span><span></span> example code
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">A little about me</span>
+          <h2>My Learning <span class="gradient-text">Journey</span></h2>
+          <p>Building my understanding of frontend development through practice, curiosity, and experimentation.</p>
         </div>
-        <pre id="labCode">&lt;section&gt;
-  &lt;h2&gt;Hello, world!&lt;/h2&gt;
-  &lt;p&gt;I'm learning HTML.&lt;/p&gt;
-&lt;/section&gt;</pre>
+
+        <div class="about-grid">
+          <article class="glass-card reveal">
+            <h3><i class="fa-regular fa-user gradient-text"></i> Who I Am</h3>
+            <p>
+              I'm a frontend learner interested in creating clean, useful,
+              and interactive web experiences. This portfolio is where I
+              document my progress and share what I'm building.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <h3><i class="fa-solid fa-compass gradient-text"></i> What I'm Exploring</h3>
+            <ul class="learning-points">
+              <li><i class="fa-solid fa-check-circle"></i> HTML and page structure</li>
+              <li><i class="fa-solid fa-check-circle"></i> CSS and responsive layouts</li>
+              <li><i class="fa-solid fa-check-circle"></i> JavaScript and interactivity</li>
+              <li><i class="fa-solid fa-check-circle"></i> UI design and animations</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Currently learning</span>
+          <h2>My Learning <span class="gradient-text">Toolkit</span></h2>
+          <p>Technologies and concepts I'm practising as I continue to grow.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <i class="fa-brands fa-html5"></i>
+            <h3>HTML</h3>
+            <p>Semantic structure, elements, forms, and accessible page content.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <i class="fa-brands fa-css3-alt"></i>
+            <h3>CSS</h3>
+            <p>Layouts, Flexbox, Grid, responsive design, and visual styling.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <i class="fa-brands fa-js"></i>
+            <h3>JavaScript</h3>
+            <p>DOM manipulation, events, functions, and interactive features.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h3>Responsive Design</h3>
+            <p>Practising layouts that adapt to different screen sizes.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Design & Animations</h3>
+            <p>Exploring visual hierarchy, transitions, and motion effects.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <i class="fa-solid fa-code"></i>
+            <h3>Interactivity</h3>
+            <p>Learning to make web pages more useful through JavaScript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 18 PROJECT SHOWCASE -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Day 18 · Project showcase</span>
+          <h2>Explore My <span class="gradient-text">Projects</span></h2>
+          <p>
+            A closer look at what I'm building, the ideas behind each project,
+            and the concepts I'm practising.
+          </p>
+        </div>
+
+        <div class="project-toolbar reveal">
+          <div class="filter-list" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="website">Websites</button>
+            <button class="filter-btn" data-filter="practice">Practice</button>
+            <button class="filter-btn" data-filter="interactive">Interactive</button>
+          </div>
+          <span class="project-count" id="project-count" aria-live="polite">3 projects</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+          <article class="project-card reveal"
+            data-category="website"
+            data-title="Personal Portfolio Website"
+            data-description="A personal website created to introduce myself, share my learning journey, and bring my frontend practice together in one place."
+            data-purpose="To create a central place where visitors can learn about me and explore my progress."
+            data-features="Responsive page layout|Profile and introduction section|Skills and learning areas|Project showcase|Dark and light themes"
+            data-learning="Practising HTML page structure|Styling with CSS|Adding interactions with JavaScript|Improving responsive layouts">
+            <div class="project-visual">
+              <span class="project-number">PROJECT 01</span>
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="project-content">
+              <span class="project-category">Website</span>
+              <h3>Personal Portfolio Website</h3>
+              <p>A personal space to introduce myself, share my learning journey, and showcase my work.</p>
+              <div class="tech-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <span class="project-category">Frontend Learning</span>
+                <button class="details-btn" type="button">View Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal"
+            data-category="interactive"
+            data-title="Interactive Learning Lab"
+            data-description="A small learning area inside my portfolio that presents HTML, CSS, and JavaScript examples through interactive tabs."
+            data-purpose="To make it easier to explore basic frontend concepts in one place."
+            data-features="HTML example tab|CSS example tab|JavaScript example tab|Interactive tab switching|Readable code examples"
+            data-learning="Organising content with HTML|Creating tab styles with CSS|Using JavaScript click events|Updating visible content through the DOM">
+            <div class="project-visual">
+              <span class="project-number">PROJECT 02</span>
+              <i class="fa-solid fa-flask"></i>
+            </div>
+            <div class="project-content">
+              <span class="project-category">Interactive</span>
+              <h3>Interactive Learning Lab</h3>
+              <p>A small space to explore frontend examples and practise interactive tab switching.</p>
+              <div class="tech-tags">
+                <span>HTML</span><span>CSS</span><span>DOM</span><span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <span class="project-category">Learning Experiment</span>
+                <button class="details-btn" type="button">View Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal"
+            data-category="practice"
+            data-title="Frontend Practice Experiments"
+            data-description="A collection of small experiments used to practise individual frontend concepts and improve my understanding through hands-on work."
+            data-purpose="To learn by trying ideas, testing changes, and improving small pieces of a web page."
+            data-features="Layout experiments|CSS styling practice|Responsive design exercises|JavaScript interaction practice"
+            data-learning="Breaking larger ideas into smaller tasks|Testing different CSS approaches|Practising JavaScript events|Learning through iteration">
+            <div class="project-visual">
+              <span class="project-number">PROJECT 03</span>
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <div class="project-content">
+              <span class="project-category">Practice</span>
+              <h3>Frontend Practice Experiments</h3>
+              <p>Small exercises to practise layouts, styling, responsive behaviour, and interactivity.</p>
+              <div class="tech-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <span class="project-category">Practice Work</span>
+                <button class="details-btn" type="button">View Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <div class="empty-state" id="empty-state">
+            <i class="fa-regular fa-folder-open"></i>
+            <p>No projects in this category yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT DETAILS MODAL -->
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <button class="modal-close" id="modal-close" aria-label="Close project details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span class="eyebrow" id="modal-category">Project details</span>
+        <h3 id="modal-title">Project title</h3>
+        <p id="modal-description"></p>
+
+        <h4>Purpose</h4>
+        <p id="modal-purpose"></p>
+
+        <h4>Features</h4>
+        <ul id="modal-features"></ul>
+
+        <h4>What I'm learning</h4>
+        <ul id="modal-learning"></ul>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="section container" id="contact">
-  <div class="section-head reveal">
-    <div>
-      <div class="kicker">Thank you for visiting</div>
-      <h2 class="section-title">Keep <span class="gradient">learning & building.</span></h2>
-      <p class="section-sub">
-        This portfolio is a space to explore frontend concepts, practice new ideas and improve through projects.
-      </p>
+    <!-- LEARNING LAB -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Experiment and explore</span>
+          <h2>Interactive <span class="gradient-text">Learning Lab</span></h2>
+          <p>Switch between examples to explore the three core frontend technologies.</p>
+        </div>
+
+        <div class="lab-card reveal">
+          <div class="lab-tabs" role="tablist" aria-label="Learning examples">
+            <button class="lab-tab active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-tab="css">CSS</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-tab="javascript">JavaScript</button>
+          </div>
+
+          <div class="lab-content" id="lab-content" aria-live="polite">
+            <h3>HTML — Building Structure</h3>
+            <p>HTML gives a web page its structure and meaning.</p>
+            <div class="code-window"><span class="code-blue">&lt;h1&gt;</span>Hello, World!<span class="code-blue">&lt;/h1&gt;</span>
+<span class="code-blue">&lt;p&gt;</span>I'm learning frontend development.<span class="code-blue">&lt;/p&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Progress over perfection</span>
+          <h2>My Learning <span class="gradient-text">Journey</span></h2>
+          <p>Every update is an opportunity to practise, reflect, and improve.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <span class="day-label">Day 17</span>
+            <h3>Improving Portfolio Experience</h3>
+            <p>Updated the portfolio with a redesigned hero section, responsive navigation, project filters, an interactive learning lab, and user experience improvements.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <span class="day-label">Day 18</span>
+            <h3>Building an Interactive Project Showcase</h3>
+            <p>Improved the projects area with category filters, detailed project views, technology tags, and a more responsive card layout.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <span class="day-label">What's next</span>
+            <h3>Keep Learning and Building</h3>
+            <p>Continue exploring frontend concepts, improving existing work, and adding meaningful projects as I learn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="closing-card reveal">
+          <span class="eyebrow">Thanks for visiting</span>
+          <h2>Learning. Building. <span class="gradient-text">Improving.</span></h2>
+          <p>
+            This portfolio is a reflection of my learning journey.
+            There is always something new to explore and something better to build.
+          </p>
+          <a href="#projects" class="btn btn-primary">
+            Explore Projects <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Janhavi Varma · Day 18 — Learning one step at a time 🚀
     </div>
-  </div>
+  </footer>
 
-  <div class="panel contact-card reveal">
-    <h3>Learning in progress</h3>
-    <p>More experiments and improvements will be added as the learning journey continues.</p>
-  </div>
-</section>
-</main>
+  <button id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <span>© 2026 · Janhavi Varma</span>
-    <span>Built with curiosity, HTML, CSS & JavaScript ✨</span>
-  </div>
-</footer>
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = themeToggle.querySelector("i");
 
-<button class="back-top" id="backTop" aria-label="Back to top">
-  <i class="fa-solid fa-arrow-up"></i>
-</button>
-
-<div class="toast" id="toast" role="status">Theme updated</div>
-
-<script>
-// Theme preference is saved in this browser.
-const body = document.body;
-const themeToggle = document.getElementById('themeToggle');
-
-if (localStorage.getItem('portfolio-theme') === 'light') {
-  body.classList.add('light');
-}
-
-function syncThemeIcon() {
-  themeToggle.innerHTML = body.classList.contains('light')
-    ? '<i class="fa-solid fa-sun"></i>'
-    : '<i class="fa-solid fa-moon"></i>';
-}
-
-syncThemeIcon();
-
-themeToggle.addEventListener('click', () => {
-  body.classList.toggle('light');
-
-  localStorage.setItem(
-    'portfolio-theme',
-    body.classList.contains('light') ? 'light' : 'dark'
-  );
-
-  syncThemeIcon();
-  showToast('Theme changed');
-});
-
-// Mobile navigation.
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-
-menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-
-  menuToggle.innerHTML = navLinks.classList.contains('open')
-    ? '<i class="fa-solid fa-xmark"></i>'
-    : '<i class="fa-solid fa-bars"></i>';
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  });
-});
-
-// Typing effect in the hero.
-const roles = [
-  'Frontend Learner',
-  'Learning HTML & CSS',
-  'Exploring JavaScript',
-  'Building through practice'
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-const typed = document.getElementById('typedRole');
-
-function typeLoop() {
-  const word = roles[roleIndex];
-  typed.textContent = word.substring(0, charIndex);
-
-  if (!deleting && charIndex < word.length) {
-    charIndex++;
-    setTimeout(typeLoop, 85);
-  } else if (!deleting) {
-    deleting = true;
-    setTimeout(typeLoop, 1250);
-  } else if (charIndex > 0) {
-    charIndex--;
-    setTimeout(typeLoop, 38);
-  } else {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    setTimeout(typeLoop, 250);
-  }
-}
-
-typeLoop();
-
-// Reveal elements as they enter the viewport.
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
+    function applyTheme(theme) {
+      document.body.classList.toggle("light-mode", theme === "light");
+      themeIcon.className = theme === "light"
+        ? "fa-solid fa-sun"
+        : "fa-solid fa-moon";
     }
-  });
-}, { threshold: .12 });
 
-document.querySelectorAll('.reveal').forEach(element => {
-  revealObserver.observe(element);
-});
+    let savedTheme = "dark";
+    try {
+      savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    } catch (error) {
+      savedTheme = "dark";
+    }
+    applyTheme(savedTheme);
 
-// Scroll progress and back-to-top button.
-const topProgress = document.getElementById('topProgress');
-const backTop = document.getElementById('backTop');
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.body.classList.contains("light-mode")
+        ? "dark"
+        : "light";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("portfolio-theme", nextTheme);
+      } catch (error) {
+        // Theme still works for this page view if storage is unavailable.
+      }
+    });
 
-window.addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  topProgress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-  backTop.classList.toggle('show', window.scrollY > 500);
-});
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
 
-backTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.querySelector("i").className = isOpen
+        ? "fa-solid fa-xmark"
+        : "fa-solid fa-bars";
+    });
 
-// Active navigation link.
-const sections = [...document.querySelectorAll('main section[id]')];
-const navAnchors = [...navLinks.querySelectorAll('a')];
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.querySelector("i").className = "fa-solid fa-bars";
+      });
+    });
 
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navAnchors.forEach(link => {
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === '#' + entry.target.id
-        );
+    // Typing effect
+    const typingText = document.getElementById("typing-text");
+    const phrases = [
+      "Frontend Development",
+      "HTML & CSS",
+      "JavaScript",
+      "Interactive Websites"
+    ];
+
+    let phraseIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+
+      if (!deleting) {
+        typingText.textContent = currentPhrase.slice(0, characterIndex + 1);
+        characterIndex++;
+
+        if (characterIndex === currentPhrase.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1200);
+          return;
+        }
+      } else {
+        typingText.textContent = currentPhrase.slice(0, characterIndex - 1);
+        characterIndex--;
+
+        if (characterIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+
+      setTimeout(typeEffect, deleting ? 45 : 85);
+    }
+
+    typeEffect();
+
+    // Project category filters
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    const projectCount = document.getElementById("project-count");
+    const emptyState = document.getElementById("empty-state");
+
+    function filterProjects(category) {
+      let visibleCount = 0;
+
+      projectCards.forEach(card => {
+        const matches = category === "all" || card.dataset.category === category;
+        card.style.display = matches ? "flex" : "none";
+
+        if (matches) {
+          visibleCount++;
+          card.style.animation = "none";
+          requestAnimationFrame(() => {
+            card.style.animation = "";
+          });
+        }
+      });
+
+      projectCount.textContent = `${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        filterProjects(button.dataset.filter);
+      });
+    });
+
+    // Project details modal
+    const modal = document.getElementById("project-modal");
+    const modalClose = document.getElementById("modal-close");
+
+    function fillList(elementId, text) {
+      const list = document.getElementById(elementId);
+      list.innerHTML = "";
+
+      text.split("|").forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
       });
     }
-  });
-}, { rootMargin: '-35% 0px -55% 0px' });
-
-sections.forEach(section => sectionObserver.observe(section));
-
-// Project category filters.
-const filters = document.querySelectorAll('.filter');
-const projectCards = document.querySelectorAll('.project-card');
-const emptyState = document.getElementById('emptyState');
-
-filters.forEach(button => {
-  button.addEventListener('click', () => {
-    filters.forEach(filter => filter.classList.remove('active'));
-    button.classList.add('active');
-
-    let shown = 0;
 
     projectCards.forEach(card => {
-      const match =
-        button.dataset.filter === 'all' ||
-        card.dataset.category === button.dataset.filter;
+      const button = card.querySelector(".details-btn");
 
-      card.style.display = match ? 'flex' : 'none';
+      button.addEventListener("click", () => {
+        document.getElementById("modal-category").textContent = card.dataset.category;
+        document.getElementById("modal-title").textContent = card.dataset.title;
+        document.getElementById("modal-description").textContent = card.dataset.description;
+        document.getElementById("modal-purpose").textContent = card.dataset.purpose;
 
-      if (match) shown++;
+        fillList("modal-features", card.dataset.features);
+        fillList("modal-learning", card.dataset.learning);
+
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        modalClose.focus();
+      });
     });
 
-    emptyState.style.display = shown ? 'none' : 'block';
-  });
-});
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
 
-// Learning lab topic switcher.
-const examples = {
-  html: {
-    title: 'HTML gives a page structure',
-    description: 'HTML uses elements to organise content into headings, paragraphs and sections.',
-    tip: '💡 Try changing the example and notice how each element has a purpose.',
-    code: `<section>
-  <h2>Hello, world!</h2>
-  <p>I'm learning HTML.</p>
-</section>`
-  },
+    modalClose.addEventListener("click", closeModal);
 
-  css: {
-    title: 'CSS controls the presentation',
-    description: 'CSS styles the structure: colours, spacing, typography and responsive layouts.',
-    tip: '💡 A single CSS rule can change how an entire group of elements looks.',
-    code: `.card {
-  padding: 20px;
-  border-radius: 16px;
-  background: lavender;
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    // Interactive Learning Lab
+    const labContent = document.getElementById("lab-content");
+    const labTabs = document.querySelectorAll(".lab-tab");
+
+    const labExamples = {
+      html: {
+        title: "HTML — Building Structure",
+        description: "HTML gives a web page its structure and meaning.",
+        code: `<span class="code-blue">&lt;h1&gt;</span>Hello, World!<span class="code-blue">&lt;/h1&gt;</span>
+<span class="code-blue">&lt;p&gt;</span>I'm learning frontend development.<span class="code-blue">&lt;/p&gt;</span>`
+      },
+      css: {
+        title: "CSS — Styling the Page",
+        description: "CSS controls how HTML elements look and how a page is laid out.",
+        code: `<span class="code-purple">.card</span> {
+  <span class="code-green">background</span>: #121e35;
+  <span class="code-green">padding</span>: 20px;
+  <span class="code-green">border-radius</span>: 12px;
 }`
-  },
-
-  js: {
-    title: 'JavaScript adds interaction',
-    description: 'JavaScript can respond to user actions and update page content dynamically.',
-    tip: '💡 Events such as clicks help a page respond to the person using it.',
-    code: `const button = document.querySelector("button");
+      },
+      javascript: {
+        title: "JavaScript — Adding Interactivity",
+        description: "JavaScript makes it possible to respond to user actions.",
+        code: `<span class="code-purple">const</span> button = document.querySelector("button");
 
 button.addEventListener("click", () => {
-  alert("Hello!");
+  alert("Hello! Thanks for clicking.");
 });`
-  }
-};
+      }
+    };
 
-document.querySelectorAll('.lab-tab').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.lab-tab').forEach(tab => {
-      tab.classList.remove('active');
+    labTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        labTabs.forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+
+        const example = labExamples[tab.dataset.tab];
+
+        labContent.innerHTML = `
+          <h3>${example.title}</h3>
+          <p>${example.description}</p>
+          <div class="code-window">${example.code}</div>
+        `;
+      });
     });
 
-    button.classList.add('active');
+    // Reveal elements on scroll
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-    const item = examples[button.dataset.topic];
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
 
-    document.getElementById('labTitle').textContent = item.title;
-    document.getElementById('labDescription').textContent = item.description;
-    document.getElementById('labTip').textContent = item.tip;
-    document.getElementById('labCode').textContent = item.code;
-  });
-});
+    // Scroll progress and back-to-top
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTop = document.getElementById("back-to-top");
 
-// Small notification message.
-function showToast(message) {
-  const toast = document.getElementById('toast');
+    function updateScrollUI() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
 
-  toast.textContent = message;
-  toast.classList.add('show');
+      const progress = scrollableHeight > 0
+        ? (window.scrollY / scrollableHeight) * 100
+        : 0;
 
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 1600);
-}
-</script>
+      progressBar.style.width = `${progress}%`;
+      backToTop.classList.toggle("show", window.scrollY > 450);
+    }
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
