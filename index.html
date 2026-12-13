@@ -439,24 +439,45 @@
       font-size: .9rem;
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 23px;
-    }
+   
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+  width: 100%;
+  min-width: 0;
+}
 
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      background: var(--card);
-      box-shadow: var(--shadow);
-      transition: transform .25s, border-color .25s, opacity .25s;
-      animation: cardIn .35s ease both;
-    }
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-content {
+  min-width: 0;
+}
+
+.project-content p {
+  overflow-wrap: anywhere;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 
     .project-card:hover {
       transform: translateY(-7px);
